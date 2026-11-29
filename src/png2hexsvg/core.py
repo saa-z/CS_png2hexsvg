@@ -2,6 +2,7 @@
 import math
 from enum import Enum
 
+import numpy as np
 from PIL import Image
 
 
@@ -107,3 +108,41 @@ def in_hexagon(center, size, orientation: Orientation = Orientation.FLAT):
             if rule_1 and rule_2:
                 pixels.append((x, y))
     return pixels
+
+
+def average_color_hexagon(img, center, size, orientation: Orientation = Orientation.FLAT):
+    RGB = []
+    for (x, y) in in_hexagon(center, size, orientation):
+        RGB.append(img.getpixel((x, y)))
+    return np.mean(RGB, axis=0).astype(int)
+
+
+def svg_figure(corners, color):
+    points = " ".join(f"{x:.1f},{y:.1f}" for (x, y) in corners)
+    r, g, b = color
+    return f'<polygon points="{points}" fill="rgb({r},{g},{b})" />'
+
+
+def svg_hexagons(img, size, orientation: Orientation = Orientation.FLAT):
+    svg = ""
+    for (cx, cy) in hexagon_center(img, size):
+        color = average_color_hexagon(img, [cx, cy], size, orientation)
+        if color is not None:
+            svg += svg_figure(hexagon_corners([cx, cy], size, orientation), color) + "\n"
+    return svg
+
+
+def build_svg(img, size, orientation: Orientation = Orientation.FLAT):
+    w, h = img.size
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">\n'
+    svg += svg_hexagons(img, size, orientation)
+    svg += "</svg>\n"
+    return svg
+
+
+def write_svg(img, size, filename, orientation: Orientation = Orientation.FLAT):
+    with open(filename, "w") as f:
+        f.write(build_svg(img, size, orientation))
+
+
+write_svg(load_image('img_1.png'), 10, 'test.png', Orientation.POINTY)
