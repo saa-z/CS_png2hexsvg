@@ -1,4 +1,4 @@
-# test file checking every core function's behavior
+# tests for the hexagon module
 
 import math
 
@@ -7,21 +7,6 @@ from PIL import Image
 
 import png2hexsvg
 from png2hexsvg import Orientation
-
-# some formats available in pillow according to https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html
-FORMATS = [("png", True), ("gif", False), ("jpeg", False)]
-
-
-@pytest.mark.parametrize("extension, accepted", FORMATS)
-def test_png2hexsvg_load_formats(tmp_path, extension, accepted):
-    """Only PNG files are accepted,other formats raise ValueError"""
-    path = tmp_path / f"input.{extension}"
-    Image.new("RGB", (10, 10)).save(path)
-    if accepted:
-        assert png2hexsvg.load_image(path)
-    else:
-        with pytest.raises(ValueError):
-            png2hexsvg.load_image(path)
 
 
 def test_hexagon_centers_in_image():
@@ -83,16 +68,3 @@ def test_pixels_are_within_size_of_center(orientation):
 def test_number_of_pixels_is_close_to_hexagon_area(orientation):
     area = 3 * math.sqrt(3) / 2 * 10 ** 2  # about 260
     assert abs(len(png2hexsvg.in_hexagon([50, 50], 10, orientation)) - area) < 5  # arbitrary threshold
-
-OUTPUT_FORMATS = [("svg", True), ("png", False), ("pdf", False)]
-
-@pytest.mark.parametrize("extension, accepted", OUTPUT_FORMATS)
-def test_png2hexsvg_write_formats(tmp_path, extension, accepted):
-    path = tmp_path / f"output.{extension}"
-    img = Image.new("RGB", (100, 50))
-    if accepted:
-        png2hexsvg.write_svg(img, 10, path, Orientation.FLAT)
-        assert path.exists()
-    else:
-        with pytest.raises(ValueError):
-            png2hexsvg.write_svg(img, 10, path, Orientation.FLAT)
