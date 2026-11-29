@@ -22,10 +22,11 @@ def test_png2hexsvg_load_formats(tmp_path, extension, accepted):
         with pytest.raises(ValueError):
             png2hexsvg.load_image(path)
 
+
 def test_hexagon_centers_in_image():
     img = Image.new("RGB", (100, 50))
-    size_small = [1,10,20]
-    size_big = [50,100]
+    size_small = [1, 10, 20]
+    size_big = [50, 100]
     for i in size_small:
         centers = png2hexsvg.hexagon_center(img, i)
         assert len(centers) > 0
@@ -33,32 +34,38 @@ def test_hexagon_centers_in_image():
             assert 0 <= cx < 100 and 0 <= cy < 50
     for i in size_big:
         with pytest.raises(ValueError):
-            png2hexsvg.hexagon_center(img,i)
+            png2hexsvg.hexagon_center(img, i)
 
+
+# IS HEXAGON TESTS
 def test_hexagon_has_six_corners():
     corners = png2hexsvg.hexagon_corners([50, 50], 10)
     assert len(corners) == 6
 
-def test_corners_are_at_distance_size():
+
+def test_corners_are_at_size_from_center():
     size = 10
-    corners = png2hexsvg.hexagon_corners([50, 50],size)
+    corners = png2hexsvg.hexagon_corners([50, 50], size)
     for x, y in corners:
-        assert round(math.dist((x, y), (50, 50)),2)== size
+        assert round(math.dist((x, y), (50, 50)), 2) == size
 
 
+def test_corners_are_size_from_the_next_one():
+    size = 10
+    corners = png2hexsvg.hexagon_corners([50, 50], size)
+    for i in range(len(corners) - 1):
+        next_i = (i + 1) % len(corners)
+        assert round(math.dist((corners[i][0], corners[i][1]), (corners[next_i][0], corners[next_i][1])), 2) == size
 
 
+# ORIENTATION
+def test_hexagon_orientation_flat():
+    size = 10
+    corners = png2hexsvg.hexagon_corners([50, 50], size, "flat")
+    assert corners[0][1] == 50  # the first corner is on the horizontal axis so shares the center y coordinate
 
 
-
-
-
-
-
-
-
-
-
-
-
-
+def test_hexagon_orientation_pointy():
+    size = 10
+    corners = png2hexsvg.hexagon_corners([50, 50], size, "pointy")
+    assert corners[1][0] == 50  # the second corner is on the vertical axis so shares the center x coordinate

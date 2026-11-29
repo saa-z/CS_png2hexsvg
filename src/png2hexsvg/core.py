@@ -42,10 +42,10 @@ def hexagon_center(img, size):
             cx, cy = col * dx, row * dy
             if col % 2 == 1:
                 cy += dy / 2  # odd columns shifted down
-                hexagon_centers.append([int(cx), int(cy)])
+            hexagon_centers.append([int(cx), int(cy)])
     return hexagon_centers
 
-def hexagon_corners(center, size):
+def hexagon_corners(center, size, orientation="flat"):
     """Compute the 6 corners of a flat-top hexagon.
 
     :param center: coordinates [cx, cy] of the hexagon center
