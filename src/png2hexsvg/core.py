@@ -76,4 +76,34 @@ def hexagon_corners(center, size, orientation: Orientation = Orientation.FLAT):
 
 
 def in_hexagon(center, size, orientation: Orientation = Orientation.FLAT):
-    return []
+    """List the pixels inside a hexagon.
+
+        :param center: coordinates [cx, cy] of the hexagon center
+        :param size: hexagon size (distance from center to corner)
+        :param orientation: orientation of hexagon
+        :return: list of the pixels (x, y) inside the hexagon
+        """
+    cx, cy = center
+    half_height = math.sqrt(3) / 2 * size  # distance from the center to a flat side
+
+    pixels = []
+    # Loop the circumscribing square pixels (square of size size)
+    for x in range(int(cx - size), int(cx + size) + 1):
+        for y in range(int(cy - size), int(cy + size) + 1):
+
+            # The hexagon is symmetric, so we only look at the distance to the center, as if every pixel is in the top-right quarter
+            dx, dy = abs(x - cx), abs(y - cy)
+
+            # Pointy is like flat but rotated 90°
+            if orientation == Orientation.POINTY:
+                dx, dy = dy, dx
+
+            # Rule 1: between the two flat sides
+            rule_1 = dy <= half_height
+
+            # Rule 2: inside the oblique edge
+            rule_2 = math.sqrt(3) * dx + dy <= math.sqrt(3) * size
+
+            if rule_1 and rule_2:
+                pixels.append((x, y))
+    return pixels
