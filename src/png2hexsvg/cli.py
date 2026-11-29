@@ -14,17 +14,24 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("input", help="The PNG picture to convert.")
     parser.add_argument("output", help="The SVG file to write.")
     parser.add_argument("--size", type=int, default=10, help="Hexagon size in pixels.")
-    parser.add_argument("--orientation", type=int, default=0, choices=[0, 30],
-                        help="Hexagon orientation in degrees: 0 (flat-top) or 30 (pointy-top).",
-                        )
+    parser.add_argument(
+        "--orientation",
+        type=int,
+        default=0,
+        choices=[0, 30],
+        help="Hexagon orientation in degrees: 0 (flat-top) or 30 (pointy-top).",
+    )
     return parser
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     parser = build_parser()
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     orientation = Orientation(args.orientation)
-    write_svg(load_image(args.input), args.size, args.output, orientation)
+    try:
+        write_svg(load_image(args.input), args.size, args.output, orientation)
+    except (ValueError, FileNotFoundError) as error:
+        parser.error(str(error))
     print(args.output)
 
 
