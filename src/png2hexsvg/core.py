@@ -23,18 +23,29 @@ def load_image(path):
 
 
 # Hexagonal Grid
+class Orientation(Enum):
+    """
+    the value of the orientation of hexagons is the offset angle in degrees
+    """
+    FLAT = 0
+    POINTY = 30
 
 # V1 no check on the compatability between image size and hexagonal size
-def hexagon_center(img, size):
-    """Compute the centers of flat-top hexagons covering the picture.
+def hexagon_center(img, size,orientation: Orientation=Orientation.FLAT):
+    """Compute the centers hexagons covering the picture.
 
     :param img: opened picture (PIL Image)
     :param size: hexagon size in pixels (distance from center to corner)
+    :param orientation: Orientation.FLAT (default) or Orientation.POINTY
     :return: list of hexagon centers [cx, cy]
     """
     w, h = img.size
     w, h = img.size
     dx, dy = 1.5 * size, (3 ** 0.5) * size
+
+    if orientation==Orientation.POINTY:
+        dx,dy=dy,dx
+
     nb_cols = int(w / dx)
     nb_rows = int(h / dy)
     if nb_cols == 0 or nb_rows == 0:
@@ -43,19 +54,12 @@ def hexagon_center(img, size):
     for row in range(nb_rows):
         for col in range(nb_cols):
             cx, cy = col * dx, row * dy
-            if col % 2 == 1:
-                cy += dy / 2  # odd columns shifted down
+            if orientation == Orientation.FLAT and col % 2 == 1:
+                cy += dy / 2  # flat orientation: odd columns shifted down
+            if orientation == Orientation.POINTY and row % 2 == 1:
+                cx += dx / 2  # pointy orientation : odd rows shifted right
             hexagon_centers.append([int(cx), int(cy)])
     return hexagon_centers
-
-
-class Orientation(Enum):
-    """
-    the value of the orientation of hexagons is the offset angle in degrees
-    """
-    FLAT = 0
-    POINTY = 30
-
 
 def hexagon_corners(center, size, orientation: Orientation = Orientation.FLAT):
     """Compute the 6 corners of a flat-top hexagon.
@@ -125,7 +129,7 @@ def svg_figure(corners, color):
 
 def svg_hexagons(img, size, orientation: Orientation = Orientation.FLAT):
     svg = ""
-    for (cx, cy) in hexagon_center(img, size):
+    for (cx, cy) in hexagon_center(img, size,orientation):
         color = average_color_hexagon(img, [cx, cy], size, orientation)
         if color is not None:
             svg += svg_figure(hexagon_corners([cx, cy], size, orientation), color) + "\n"
