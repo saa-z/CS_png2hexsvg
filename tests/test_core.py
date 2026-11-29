@@ -29,32 +29,32 @@ def test_hexagon_centers_in_image():
     size_small = [1, 10, 20]
     size_big = [50, 100]
     for i in size_small:
-        centers = png2hexsvg.hexagon_center(img, i)
+        centers = png2hexsvg.hexagon_center(img, i, Orientation.FLAT)
         assert len(centers) > 0
         for cx, cy in centers:
             assert 0 <= cx < 100 and 0 <= cy < 50
     for i in size_big:
         with pytest.raises(ValueError):
-            png2hexsvg.hexagon_center(img, i)
+            png2hexsvg.hexagon_center(img, i, Orientation.FLAT)
 
 
 # IS HEXAGON TESTS
 def test_hexagon_has_six_corners():
-    corners = png2hexsvg.hexagon_corners([50, 50], 10)
+    corners = png2hexsvg.hexagon_corners([50, 50], 10, Orientation.FLAT)
     assert len(corners) == 6
 
 
 def test_corners_are_at_size_from_center():
     size = 10
-    corners = png2hexsvg.hexagon_corners([50, 50], size)
+    corners = png2hexsvg.hexagon_corners([50, 50], size, Orientation.FLAT)
     for x, y in corners:
         assert round(math.dist((x, y), (50, 50)), 2) == size
 
 
 def test_corners_are_size_from_the_next_one():
     size = 10
-    corners = png2hexsvg.hexagon_corners([50, 50], size)
-    for i in range(len(corners) - 1):
+    corners = png2hexsvg.hexagon_corners([50, 50], size, Orientation.FLAT)
+    for i in range(len(corners)):
         next_i = (i + 1) % len(corners)
         assert round(math.dist((corners[i][0], corners[i][1]), (corners[next_i][0], corners[next_i][1])), 2) == size
 
@@ -62,7 +62,7 @@ def test_corners_are_size_from_the_next_one():
 # ORIENTATION TESTS
 def test_hexagon_orientation_flat():
     size = 10
-    corners = png2hexsvg.hexagon_corners([50, 50], size)
+    corners = png2hexsvg.hexagon_corners([50, 50], size, Orientation.FLAT)
     assert corners[0][1] == 50  # the first corner is on the horizontal axis so shares the center y coordinate
 
 
@@ -91,8 +91,8 @@ def test_png2hexsvg_write_formats(tmp_path, extension, accepted):
     path = tmp_path / f"output.{extension}"
     img = Image.new("RGB", (100, 50))
     if accepted:
-        png2hexsvg.write_svg(img, 10, path)
+        png2hexsvg.write_svg(img, 10, path, Orientation.FLAT)
         assert path.exists()
     else:
         with pytest.raises(ValueError):
-            png2hexsvg.write_svg(img, 10, path)
+            png2hexsvg.write_svg(img, 10, path, Orientation.FLAT)
