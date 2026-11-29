@@ -73,3 +73,7 @@ def hexagon_corners(center, size, orientation: Orientation = Orientation.FLAT):
         y = center[1] + size * math.sin(angle)
         corners.append((x, y))
     return corners
+
+
+def in_hexagon(center, size, orientation: Orientation = Orientation.FLAT):
+    return []

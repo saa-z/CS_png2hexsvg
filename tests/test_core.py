@@ -59,7 +59,7 @@ def test_corners_are_size_from_the_next_one():
         assert round(math.dist((corners[i][0], corners[i][1]), (corners[next_i][0], corners[next_i][1])), 2) == size
 
 
-# ORIENTATION
+# ORIENTATION TESTS
 def test_hexagon_orientation_flat():
     size = 10
     corners = png2hexsvg.hexagon_corners([50, 50], size)
@@ -70,3 +70,16 @@ def test_hexagon_orientation_pointy():
     size = 10
     corners = png2hexsvg.hexagon_corners([50, 50], size, Orientation.POINTY)
     assert corners[1][0] == 50  # the second corner is on the vertical axis so shares the center x coordinate
+
+
+# IN HEXAGON TESTS
+@pytest.mark.parametrize("orientation", list(Orientation))
+def test_pixels_are_within_size_of_center(orientation):
+    for x, y in png2hexsvg.in_hexagon([50, 50], 10, orientation):
+        assert math.dist((x, y), (50, 50)) <= 10
+
+
+@pytest.mark.parametrize("orientation", list(Orientation))
+def test_number_of_pixels_is_close_to_hexagon_area(orientation):
+    area = 3 * math.sqrt(3) / 2 * 10 ** 2  # about 260
+    assert abs(len(png2hexsvg.in_hexagon([50, 50], 10, orientation)) - area) < 5  # arbitrary threshold
