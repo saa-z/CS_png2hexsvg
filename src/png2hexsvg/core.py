@@ -145,8 +145,9 @@ def build_svg(img, size, orientation: Orientation = Orientation.FLAT):
 
 
 def write_svg(img, size, filename, orientation: Orientation = Orientation.FLAT):
+    if not str(filename).endswith(".svg"):
+        raise ValueError("Output file must have a .svg extension")
     with open(filename, "w") as f:
         f.write(build_svg(img, size, orientation))
 
-
-write_svg(load_image('img_1.png'), 10, 'test.png', Orientation.POINTY)
+write_svg(load_image('img_1.png'), 10, 'test.svg', Orientation.POINTY)
