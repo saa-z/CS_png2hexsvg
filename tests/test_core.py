@@ -83,3 +83,16 @@ def test_pixels_are_within_size_of_center(orientation):
 def test_number_of_pixels_is_close_to_hexagon_area(orientation):
     area = 3 * math.sqrt(3) / 2 * 10 ** 2  # about 260
     assert abs(len(png2hexsvg.in_hexagon([50, 50], 10, orientation)) - area) < 5  # arbitrary threshold
+
+OUTPUT_FORMATS = [("svg", True), ("png", False), ("pdf", False)]
+
+@pytest.mark.parametrize("extension, accepted", OUTPUT_FORMATS)
+def test_png2hexsvg_write_formats(tmp_path, extension, accepted):
+    path = tmp_path / f"output.{extension}"
+    img = Image.new("RGB", (100, 50))
+    if accepted:
+        png2hexsvg.write_svg(img, 10, path)
+        assert path.exists()
+    else:
+        with pytest.raises(ValueError):
+            png2hexsvg.write_svg(img, 10, path)
