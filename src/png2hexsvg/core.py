@@ -1,5 +1,6 @@
 # file with every needed function
 import math
+from enum import Enum
 
 from PIL import Image
 
@@ -47,21 +48,24 @@ def hexagon_center(img, size):
     return hexagon_centers
 
 
-def hexagon_corners(center, size, orientation="flat"):
+class Orientation(Enum):
+    """
+    the value of the orientation of hexagons is the offset angle in degrees
+    """
+    FLAT = 0
+    POINTY = 30
+
+
+def hexagon_corners(center, size, orientation: Orientation = Orientation.FLAT):
     """Compute the 6 corners of a flat-top hexagon.
 
     :param center: coordinates [cx, cy] of the hexagon center
     :param size: hexagon size in pixels (distance from center to corner)
+    :param orientation: orientation of hexagon
     :return: list of the 6 corners (x, y)
     """
     corners = []
-
-    if orientation == "flat":
-        offset = 0
-    elif orientation == "pointy":
-        offset = 30
-    else:
-        raise ValueError("orientation must be either 'flat' or 'pointy'")
+    offset = orientation.value
 
     for i in range(6):
         angle = math.radians(60 * i + offset)

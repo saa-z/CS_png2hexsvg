@@ -6,6 +6,7 @@ import pytest
 from PIL import Image
 
 import png2hexsvg
+from png2hexsvg import Orientation
 
 # some formats available in pillow according to https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html
 FORMATS = [("png", True), ("gif", False), ("jpeg", False)]
@@ -61,11 +62,11 @@ def test_corners_are_size_from_the_next_one():
 # ORIENTATION
 def test_hexagon_orientation_flat():
     size = 10
-    corners = png2hexsvg.hexagon_corners([50, 50], size, "flat")
+    corners = png2hexsvg.hexagon_corners([50, 50], size)
     assert corners[0][1] == 50  # the first corner is on the horizontal axis so shares the center y coordinate
 
 
 def test_hexagon_orientation_pointy():
     size = 10
-    corners = png2hexsvg.hexagon_corners([50, 50], size, "pointy")
+    corners = png2hexsvg.hexagon_corners([50, 50], size, Orientation.POINTY)
     assert corners[1][0] == 50  # the second corner is on the vertical axis so shares the center x coordinate
