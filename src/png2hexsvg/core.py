@@ -19,9 +19,10 @@ def load_image(path):
         raise ValueError("Only PNG format supported")
     return img
 
-#Hexagonal Grid
 
-#V1 no check on the compatability between image size and hexagonal size
+# Hexagonal Grid
+
+# V1 no check on the compatability between image size and hexagonal size
 def hexagon_center(img, size):
     """Compute the centers of flat-top hexagons covering the picture.
 
@@ -31,10 +32,10 @@ def hexagon_center(img, size):
     """
     w, h = img.size
     w, h = img.size
-    dx, dy = 1.5 * size, (3**0.5) * size
+    dx, dy = 1.5 * size, (3 ** 0.5) * size
     nb_cols = int(w / dx)
     nb_rows = int(h / dy)
-    if nb_cols ==0 or nb_rows ==0:
+    if nb_cols == 0 or nb_rows == 0:
         raise ValueError(f"Hexagon size {size} too big for a {w}x{h} picture")
     hexagon_centers = []
     for row in range(nb_rows):
@@ -45,6 +46,7 @@ def hexagon_center(img, size):
             hexagon_centers.append([int(cx), int(cy)])
     return hexagon_centers
 
+
 def hexagon_corners(center, size, orientation="flat"):
     """Compute the 6 corners of a flat-top hexagon.
 
@@ -53,8 +55,16 @@ def hexagon_corners(center, size, orientation="flat"):
     :return: list of the 6 corners (x, y)
     """
     corners = []
+
+    if orientation == "flat":
+        offset = 0
+    elif orientation == "pointy":
+        offset = 30
+    else:
+        raise ValueError("orientation must be either 'flat' or 'pointy'")
+
     for i in range(6):
-        angle = math.radians(60 * i)
+        angle = math.radians(60 * i + offset)
         x = center[0] + size * math.cos(angle)
         y = center[1] + size * math.sin(angle)
         corners.append((x, y))
