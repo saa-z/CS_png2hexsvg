@@ -23,7 +23,6 @@ def _(mo):
     ## Personal project in Computer Science Refresher (2026-2027)
     Salwa Azariouh
     """)
-    return
 
 
 @app.cell
@@ -46,7 +45,6 @@ def _(mo):
     mo.md("""
     * Parameters available: size of hexagons in pixels and hexagon orientation
     """)
-    return
 
 
 @app.cell
@@ -73,7 +71,6 @@ def _(build_svg, img, mo, orientation, size):
         mo.Html(svg),
         mo.download(data=svg.encode(), filename="output.svg", label="Download SVG"),
     ])
-    return
 
 
 @app.cell(hide_code=True)
@@ -84,7 +81,6 @@ def _(mo):
     The same picture is converted twice, each with its own hexagon size and
     orientation.
     """)
-    return
 
 
 @app.cell
@@ -108,7 +104,6 @@ def _(build_svg, img, mo, orientation_a, orientation_b, size_a, size_b):
     svg_a = build_svg(img, size_a.value, orientation_a.value)
     svg_b = build_svg(img, size_b.value, orientation_b.value)
     mo.hstack([mo.Html(svg_a), mo.Html(svg_b)])
-    return
 
 
 if __name__ == "__main__":
