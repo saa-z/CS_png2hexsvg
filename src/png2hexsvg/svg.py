@@ -1,6 +1,12 @@
-from png2hexsvg.hexagon import *
+"""Build and write the SVG picture."""
 
-# svg_figure, svg_hexagons, build_svg, write_svg
+from png2hexsvg.hexagon import (
+    Orientation,
+    average_color_hexagon,
+    hexagon_center,
+    hexagon_corners,
+)
+
 
 def svg_figure(corners, color):
     points = " ".join(f"{x:.1f},{y:.1f}" for (x, y) in corners)
@@ -19,7 +25,8 @@ def svg_hexagons(img, size, orientation: Orientation):
 
 def build_svg(img, size, orientation: Orientation):
     w, h = img.size
-    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">\n'
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+           f'viewBox="0 0 {w} {h}">\n')
     svg += svg_hexagons(img, size, orientation)
     svg += "</svg>\n"
     return svg

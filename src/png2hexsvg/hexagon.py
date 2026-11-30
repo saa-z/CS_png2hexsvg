@@ -82,7 +82,8 @@ def in_hexagon(center, size, orientation: Orientation):
     for x in range(int(cx - size), int(cx + size) + 1):
         for y in range(int(cy - size), int(cy + size) + 1):
 
-            # The hexagon is symmetric, so we only look at the distance to the center, as if every pixel is in the top-right quarter
+            # The hexagon is symmetric, so we only look at the distance to the center,
+            # as if every pixel is in the top-right quarter
             dx, dy = abs(x - cx), abs(y - cy)
 
             # Pointy is like flat but rotated 90°
