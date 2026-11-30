@@ -24,6 +24,7 @@ packages = ["src/png2hexsvg"]
 [dependency-groups]
 dev = [
     "marimo>=0.25.2",
+    "mypy>=2.4.1",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.4",
