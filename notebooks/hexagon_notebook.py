@@ -88,9 +88,11 @@ def _(Orientation, max_size, mo):
     options = {"Flat top": Orientation.FLAT, "Pointy top": Orientation.POINTY}
 
     size_a = mo.ui.slider(2, max_size, value=min(10, max_size), label="Size A")
-    orientation_a = mo.ui.radio(options=options, value="Flat top", label="Orientation A", inline=True)
+    orientation_a = mo.ui.radio(options=options, value="Flat top",
+                                label="Orientation A", inline=True)
     size_b = mo.ui.slider(2, max_size, value=min(20, max_size), label="Size B")
-    orientation_b = mo.ui.radio(options=options, value="Pointy top", label="Orientation B", inline=True)
+    orientation_b = mo.ui.radio(options=options, value="Pointy top",
+                                label="Orientation B", inline=True)
 
     mo.hstack([
         mo.vstack([size_a, orientation_a]),
